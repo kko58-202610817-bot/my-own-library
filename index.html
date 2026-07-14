@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서가 · 도서 검색 & 추천</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="drawer-rail"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">SEOGA · 열람실</p>
+    <h1 class="hero-title">서가에서<br>찾고, 취향으로 골라요</h1>
+    <p class="hero-sub">알라딘 서지 데이터로 검색하고, 최근 검색 이력을 바탕으로 다음 읽을 책을 추천받으세요.</p>
+
+    <form id="search-form" class="catalog-search" autocomplete="off">
+      <span class="catalog-label">CALL №</span>
+      <input id="search-input" type="text" placeholder="책 제목, 저자, 키워드로 검색" required>
+      <button type="submit" class="btn-search">검색</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <section id="results-section" class="shelf-section" hidden>
+    <div class="section-head">
+      <h2>검색 결과</h2>
+      <span id="results-count" class="count-tag"></span>
+    </div>
+    <div id="shelf" class="shelf"></div>
+  </section>
+
+  <section id="empty-state" class="empty-state">
+    <p class="empty-mark">＋</p>
+    <p>검색어를 입력하면 책등이 이 서가에 꽂혀요.</p>
+  </section>
+
+  <section class="recommend-section">
+    <div class="card-catalog">
+      <div class="card-catalog-tab">추천</div>
+      <h2>최근 검색을 바탕으로 추천받기</h2>
+      <p class="muted">검색 이력이 쌓일수록 추천이 더 정교해져요. 최소 1회 이상 검색 후 이용해 주세요.</p>
+      <button id="recommend-btn" class="btn-recommend">맞춤 추천 받기</button>
+      <div id="recommend-status" class="recommend-status"></div>
+      <div id="recommend-list" class="recommend-list"></div>
+    </div>
+  </section>
+
+  <section class="history-section">
+    <details>
+      <summary>최근 검색 이력 보기</summary>
+      <ul id="history-list" class="history-list"></ul>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>알라딘 Open API, OpenAI API 기반 · 개인 프로젝트</p>
+</footer>
+
+<template id="book-card-template">
+  <article class="spine">
+    <div class="spine-band"></div>
+    <div class="spine-index"></div>
+    <div class="spine-body">
+      <img class="spine-cover" alt="" loading="lazy">
+      <div class="spine-info">
+        <h3 class="spine-title"></h3>
+        <p class="spine-author"></p>
+        <p class="spine-pub"></p>
+        <p class="spine-price"></p>
+        <a class="spine-link" href="#" target="_blank" rel="noopener">알라딘에서 보기 ↗</a>
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
